@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical R Mastery | 3-Month Curriculum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clinical: {
+                            50: '#f0f7ff', 100: '#e0effe', 200: '#bae0fd',
+                            300: '#7cc7fb', 400: '#38a9f8', 500: '#0e8ce4',
+                            600: '#026fc7', 700: '#0358a1', 800: '#074b85',
+                            900: '#0c406f', 950: '#08294a',
+                        },
+                        emerald: {
+                            50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981',
+                            600: '#059669', 700: '#047857', 800: '#065f46',
+                        },
+                        violet: {
+                            50: '#f5f3ff', 100: '#ede9fe', 500: '#8b5cf6',
+                            600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6',
+                        },
+                        amber: {
+                            50: '#fffbeb', 100: '#fef3c7', 500: '#f59e0b',
+                            600: '#d97706', 700: '#b45309', 800: '#92400e',
+                        },
+                        rose: {
+                            50: '#fff1f2', 100: '#ffe4e6', 500: '#f43f5e',
+                            600: '#e11d48', 700: '#be123c', 800: '#9f1239',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --skill1: #026fc7;
+            --skill2: #059669;
+            --skill3: #7c3aed;
+            --skill4: #d97706;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #08294a 0%, #0358a1 50%, #065f46 100%);
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 32px rgba(31,38,135,0.08);
+        }
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            overflow-x: auto;
+            border-left: 4px solid #38a9f8;
+            margin: 1rem 0;
+            line-height: 1.7;
+        }
+        .code-comment { color: #64748b; }
+        .code-keyword { color: #7dd3fc; }
+        .code-string { color: #86efac; }
+        .code-func { color: #fbbf24; }
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .pkg-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin: 2px;
+            border: 1px solid;
+        }
+        .week-pill {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #0358a1, #059669, #7c3aed, #d97706);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px rgba(14,140,228,0.2);
+        }
+        .resource-card {
+            transition: all 0.25s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            border-color: #bae0fd;
+        }
+        .nav-link {
+            transition: all 0.2s;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+        .nav-link:hover { background: rgba(255,255,255,0.15); }
+        .progress-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 1s ease;
+        }
+        .tab-btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .tab-btn.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .checklist-item:last-child { border-bottom: none; }
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeInUp 0.6s ease forwards; }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,41,74,0.97);
+            backdrop-filter: blur(10px);
+        }
+        .month-header {
+            background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
+        }
+        .tooltip {
+            position: relative;
+        }
+        .tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            margin-bottom: 6px;
+            z-index: 10;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #cbd5e1, transparent);
+            margin: 3rem 0;
+        }
+        .highlight-box {
+            border-left: 4px solid;
+            padding: 1rem 1.25rem;
+            border-radius: 0 10px 10px 0;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 999;
+        }
+        .back-to-top:hover { transform: scale(1.1); }
+        table.resource-table { width: 100%; border-collapse: collapse; }
+        table.resource-table th {
+            background: #f8fafc;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        table.resource-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.88rem;
+            vertical-align: top;
+        }
+        table.resource-table tr:hover td { background: #f8fafc; }
+        .pill-free {
+            background: #dcfce7; color: #166534;
+            padding: 2px 8px; border-radius: 999px;
+            font-size: 0.68rem; font-weight: 700;
+        }
+        .pill-paid {
+            background: #fef3c7; color: #92400e;
+            padding: 2px 8px; border-radius: 999px;
+            font-size: 0.68rem; font-weight: 700;
+        }
+        .pill-community {
+            background: #ede9fe; color: #5b21b6;
+            padding: 2px 8px; border-radius: 999px;
+            font-size: 0.68rem; font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Sticky Navigation -->
+<nav class="sticky-nav text-white px-6 py-3 shadow-xl">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-clinical-500 flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <span class="font-display font-bold text-sm tracking-wide">Clinical R Mastery</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+            <a href="#overview" class="nav-link text-clinical-200 hover:text-white">Overview</a>
+            <a href="#month1" class="nav-link text-clinical-200 hover:text-white">Month 1</a>
+            <a href="#month2" class="nav-link text-clinical-200 hover:text-white">Month 2</a>
+            <a href="#month3" class="nav-link text-clinical-200 hover:text-white">Month 3</a>
+            <a href="#resources" class="nav-link text-clinical-200 hover:text-white">Resources</a>
+            <a href="#community" class="nav-link text-clinical-200 hover:text-white">Community</a>
+        </div>
+        <div class="text-xs text-clinical-300 font-mono hidden md:block">3-Month · 4 Core Skills</div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero-gradient text-white py-24 px-6 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.5" fill="white"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dots)"/>
+        </svg>
+    </div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-clinical-500 rounded-full opacity-10 -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-emerald-500 rounded-full opacity-10 translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10 fade-in">
+        <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 bg-white/10 border border-white/20 rounded-full backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-sm font-semibold tracking-wider text-clinical-100 uppercase">Biostatistics R Programming · 3-Month Intensive</span>
+        </div>
+        <h1 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+            Clinical R Mastery<br/>
+            <span class="text-clinical-300">Curriculum &amp; Resource Hub</span>
+        </h1>
+        <p class="text-lg md:text-xl text-clinical-100 max-w-3xl mx-auto font-light leading-relaxed mb-10">
+            A structured 3-month learning path to master R package development for clinical trials, GxP validation, 
+            complex Shiny applications, and team leadership in Biostatistics — with curated references for every skill.
+        </p>
+
+        <!-- 4 Skill Pillars -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-10">
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm text-left">
+                <div class="w-10 h-10 rounded-xl bg-clinical-500/30 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-clinical-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <div class="text-xs font-bold text-clinical-300 uppercase tracking-wider mb-1">Skill 1</div>
+                <div class="text-sm font-semibold text-white leading-tight">R Package Development<br/><span class="text-clinical-200 font-normal">ADaM · TFLs · Listings</span></div>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm text-left">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">Skill 2</div>
+                <div class="text-sm font-semibold text-white leading-tight">Package Validation<br/><span class="text-emerald-200 font-normal">GxP · riskmetric · valtools</span></div>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm text-left">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/30 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-violet-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <div class="text-xs font-bold text-violet-300 uppercase tracking-wider mb-1">Skill 3</div>
+                <div class="text-sm font-semibold text-white leading-tight">R-Shiny Applications<br/><span class="text-violet-200 font-normal">Dashboards · Animations · HA</span></div>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm text-left">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/30 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1">Skill 4</div>
+                <div class="text-sm font-semibold text-white leading-tight">Lead &amp; Train<br/><span class="text-amber-200 font-normal">Implementation · Biostat Teams</span></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Overview Section -->
+<section id="overview" class="max-w-6xl mx-auto px-6 py-16">
+
+    <!-- Summary Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-3xl font-display font-extrabold text-clinical-700 mb-1">3</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Months</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-3xl font-display font-extrabold text-emerald-700 mb-1">12</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Weeks</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-3xl font-display font-extrabold text-violet-700 mb-1">4</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Core Skills</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="text-3xl font-display font-extrabold text-amber-700 mb-1">50+</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Resources</div>
+        </div>
+    </div>
+
+    <!-- Curriculum Map -->
+    <div class="glass-card rounded-3xl p-8 mb-12">
+        <h2 class="font-display text-2xl font-bold text-slate-900 mb-6">3-Month Curriculum Map</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-slate-200">
+                        <th class="text-left py-3 px-4 font-bold text-slate-500 text-xs uppercase tracking-wider w-24">Period</th>
+                        <th class="text-left py-3 px-4 font-bold text-slate-500 text-xs uppercase tracking-wider">Focus Area</th>
+                        <th class="text-left py-3 px-4 font-bold text-slate-500 text-xs uppercase tracking-wider">Key Deliverable</th>
+                        <th class="text-left py-3 px-4 font-bold text-slate-500 text-xs uppercase tracking-wider">Skill Pillar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-slate-100 hover:bg-clinical-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-clinical-100 text-clinical-700">Wks 1–2</span></td>
+                        <td class="py-3 px-4 font-medium">R Package Architecture &amp; ADaM Foundations</td>
+                        <td class="py-3 px-4 text-slate-600">First internal package skeleton with ADSL</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-clinical-100 text-clinical-700">Pkg Dev</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-clinical-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-clinical-100 text-clinical-700">Wks 3–4</span></td>
+                        <td class="py-3 px-4 font-medium">ADaM BDS Datasets &amp; Pharmaverse Ecosystem</td>
+                        <td class="py-3 px-4 text-slate-600">ADAE, ADLB, ADTTE datasets with admiral</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-clinical-100 text-clinical-700">Pkg Dev</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-emerald-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-emerald-100 text-emerald-700">Wks 5–6</span></td>
+                        <td class="py-3 px-4 font-medium">Tables, Figures &amp; Listings (TFLs)</td>
+                        <td class="py-3 px-4 text-slate-600">Submission-ready TFL package with rtables/tern</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-clinical-100 text-clinical-700">Pkg Dev</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-emerald-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-emerald-100 text-emerald-700">Wks 7–8</span></td>
+                        <td class="py-3 px-4 font-medium">GxP Validation Framework &amp; Risk-Based Approach</td>
+                        <td class="py-3 px-4 text-slate-600">Validation report with valtools + riskmetric</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-emerald-100 text-emerald-700">Validation</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-violet-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-violet-100 text-violet-700">Wks 9–10</span></td>
+                        <td class="py-3 px-4 font-medium">Shiny Fundamentals &amp; Clinical UI Patterns</td>
+                        <td class="py-3 px-4 text-slate-600">Patient profile explorer app with bslib</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-violet-100 text-violet-700">Shiny</span></td>
+                    </tr>
+                    <tr class="border-b border-slate-100 hover:bg-violet-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-violet-100 text-violet-700">Wks 11–12</span></td>
+                        <td class="py-3 px-4 font-medium">Complex Shiny: teal, Animations &amp; HA Submissions</td>
+                        <td class="py-3 px-4 text-slate-600">Full safety dashboard + decision-support app</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-violet-100 text-violet-700">Shiny</span></td>
+                    </tr>
+                    <tr class="hover:bg-amber-50 transition-colors">
+                        <td class="py-3 px-4"><span class="week-pill bg-amber-100 text-amber-700">Wks 12+</span></td>
+                        <td class="py-3 px-4 font-medium">Leadership, Training Design &amp; R Governance</td>
+                        <td class="py-3 px-4 text-slate-600">Team training plan + R adoption strategy</td>
+                        <td class="py-3 px-4"><span class="skill-badge bg-amber-100 text-amber-700">Leadership</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- MONTH 1 -->
+<section id="month1" class="py-16 px-6" style="background: linear-gradient(180deg, #f1f5f9 0%, #eff6ff 100%);">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl bg-clinical-600 flex items-center justify-center shadow-lg">
+                <span class="text-white font-display font-extrabold text-xl">1</span>
+            </div>
+            <div>
+                <div class="text-xs font-bold text-clinical-600 uppercase tracking-widest mb-1">Weeks 1–4</div>
+                <h2 class="font-display text-3xl font-extrabold text-slate-900">Month 1: R Package Development for Clinical Trials</h2>
+                <p class="text-slate-500 text-sm mt-1">Master ADaM dataset creation, TFL generation, and internal package architecture</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <!-- Week 1-2 -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-7">
+                <div class="flex items-center justify-between mb-5">
+                    <h3 class="font-display text-xl font-bold text-slate-900">Weeks 1–2: Package Architecture &amp; ADaM Foundations</h3>
+                    <span class="week-pill bg-clinical-100 text-clinical-700">Core</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="highlight-box bg-clinical-50 border-clinical-500">
+                        <h4 class="font-bold text-clinical-800 text-sm mb-2">R Package Development Fundamentals</h4>
+                        <p class="text-slate-600 text-sm">Build the structural foundation of an R package using <code class="bg-white px-1 rounded text-clinical-700 font-mono text-xs">usethis::create_package()</code>. Learn DESCRIPTION, NAMESPACE, and R/ directory conventions. Document functions with <code class="bg-white px-1 rounded text-clinical-700 font-mono text-xs">roxygen2</code> and write unit tests with <code class="bg-white px-1 rounded text-clinical-700 font-mono text-xs">testthat</code>.</p>
+                    </div>
+
+                    <div class="code-block">
+<span class="code-comment"># Bootstrap a new clinical package</span>
+<span class="code-func">usethis</span>::<span class="code-func">create_package</span>(<span class="code-string">"mycompany.adam"</span>)
+<span class="code-func">usethis</span>::<span class="code-func">use_r</span>(<span class="code-string">"derive_adsl"</span>)
+<span class="code-func">usethis</span>::<span class="code-func">use_testthat</span>()
+<span class="code-func">usethis</span>::<span class="code-func">use_mit_license</span>()
+
+<span class="code-comment"># Document with roxygen2</span>
+<span class="code-comment">#' Derive ADSL from DM domain</span>
+<span class="code-comment">#' @param dm A data frame containing DM SDTM data</span>
+<span class="code-comment">#' @return A tibble with ADSL variables</span>
+<span class="code-comment">#' @export</span>
+<span class="code-func">derive_adsl</span> &lt;- <span class="code-keyword">function</span>(dm) { ... }
+                    </div>
+
+                    <div class="highlight-box bg-blue-50 border-blue-400">
+                        <h4 class="font-bold text-blue-800 text-sm mb-2">ADaM ADSL with {admiral}</h4>
+                        <p class="text-slate-600 text-sm">Use the <strong>admiral</strong> package to derive Analysis Data Model datasets. Start with ADSL (Subject-Level Analysis Dataset), then progress to BDS datasets. Understand modular function design vs. monolithic SAS macros.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <span class="pkg-tag bg-clinical-50 text-clinical-700 border-clinical-200">admiral</span>
+                        <span class="pkg-tag bg-clinical-50 text-clinical-700 border-clinical-200">usethis</span>
+                        <span class="pkg-tag bg-clinical-50 text-clinical-700 border-clinical-200">roxygen2</span>
+                        <span class="pkg-tag bg-clinical-50 text-clinical-700 border-clinical-200">testthat</span>
+                        <span class="pkg-tag bg-clinical-50 text-clinical-700 border-clinical-200">devtools</span>
+                        <span class="pkg-tag bg-clinical-50 text-clinical-700 border-clinical-200">metacore</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 1-2 Resources -->
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-5">
+                    <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-clinical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        Key Resources
+                    </h4>
+                    <div class="space-y-3">
+                        <a href="https://r-pkgs.org/" target="_blank" class="block p-3 bg-clinical-50 rounded-xl hover:bg-clinical-100 transition-colors">
+                            <div class="text-xs font-bold text-clinical-700 mb-1">📖 R Packages (2e) — FREE</div>
+                            <div class="text-xs text-slate-500">Wickham &amp; Bryan · r-pkgs.org</div>
+                        </a>
+                        <a href="https://pharmaverse.github.io/admiral/" target="_blank" class="block p-3 bg-clinical-50 rounded-xl hover:bg-clinical-100 transition-colors">
+                            <div class="text-xs font-bold text-clinical-700 mb-1">📦 admiral Documentation</div>
+                            <div class="text-xs text-slate-500">pharmaverse.github.io/admiral</div>
+                        </a>
+                        <a href="https://r4ds.hadley.nz/" target="_blank" class="block p-3 bg-clinical-50 rounded-xl hover:bg-clinical-100 transition-colors">
+                            <div class="text-xs font-bold text-clinical-700 mb-1">📖 R for Data Science (2e) — FREE</div>
+                            <div class="text-xs text-slate-500">r4ds.hadley.nz</div>
+                        </a>
+                        <a href="https://usethis.r-lib.org/" target="_blank" class="block p-3 bg-clinical-50 rounded-xl hover:bg-clinical-100 transition-colors">
+                            <div class="text-xs font-bold text-clinical-700 mb-1">🔧 usethis Documentation</div>
+                            <div class="text-xs text-slate-500">usethis.r-lib.org</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3">Week 1–2 Milestone</h4>
+                    <div class="space-y-2">
+                        <div class="checklist-item">
+                            <div class="check-icon bg-clinical-100"><svg class="w-3 h-3 text-clinical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                            <span class="text-xs text-slate-600">Package skeleton created &amp; documented</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check-icon bg-clinical-100"><svg class="w-3 h-3 text-clinical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                            <span class="text-xs text-slate-600">ADSL derived using admiral functions</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check-icon bg-clinical-100"><svg class="w-3 h-3 text-clinical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                            <span class="text-xs text-slate-600">Unit tests passing with testthat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 3-4 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <div class="lg:col-span-2 glass-card rounded-2xl p-7">
+                <div class="flex items-center justify-between mb-5">
+                    <h3 class="font-display text-xl font-bold text-slate-900">Weeks 3–4: BDS Datasets, TFLs &amp; External Packages</h3>
+                    <span class="week-pill bg-clinical-100 text-clinical-700">Advanced</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="highlight-box bg-clinical-50 border-clinical-500">
+                        <h4 class="font-bold text-clinical-800 text-sm mb-2">BDS ADaM Datasets (ADAE, ADLB, ADTTE)</h4>
+                        <p class="text-slate-600 text-sm">Extend admiral usage to BDS datasets. Derive ADAE (Adverse Events), ADLB (Lab), and ADTTE (Time-to-Event) using admiral extension packages like <code class="bg-white px-1 rounded text-clinical-700 font-mono text-xs">admiralonco</code> and <code class="bg-white px-1 rounded text-clinical-700 font-mono text-xs">admiralophtha</code>. Understand CDISC ADaM Implementation Guides.</p>
+                    </div>
+
+                    <div class="highlight-box bg-emerald-50 border-emerald-500">
+                        <h4 class="font-bold text-emerald-800 text-sm mb-2">Tables, Figures &amp; Listings (TFLs)</h4>
+                        <p class="text-slate-600 text-sm">Build submission-quality TFLs using <strong>rtables</strong> and <strong>tern</strong> for complex nested tables, <strong>ggplot2</strong> for clinical figures (KM curves, forest plots, waterfall plots), and <strong>rlistings</strong> for paginated data listings. Package these as an internal TFL library.</p>
+                    </div>
+
+                    <div class="code-block">
+<span class="code-comment"># Clinical KM Plot with ggplot2</span>
+<span class="code-keyword">library</span>(ggplot2); <span class="code-keyword">library</span>(survival); <span class="code-keyword">library</span>(survminer)
+
+<span class="code-func">ggsurvplot</span>(
+  <span class="code-func">survfit</span>(<span class="code-func">Surv</span>(AVAL, CNSR == 0) ~ TRTP, data = adtte),
+  pval = <span class="code-keyword">TRUE</span>, conf.int = <span class="code-keyword">TRUE</span>,
+  risk.table = <span class="code-keyword">TRUE</span>,
+  palette = <span class="code-func">c</span>(<span class="code-string">"#0358a1"</span>, <span class="code-string">"#059669"</span>),
+  title = <span class="code-string">"Overall Survival by Treatment"</span>
+)
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">rtables</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">tern</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">tfrmt</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">rlistings</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">gt</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">gtsummary</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">ggplot2</span>
+                        <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">survminer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-5">
+                    <h4 class="font-bold text-slate-800 text-sm mb-4">Key Resources</h4>
+                    <div class="space-y-3">
+                        <a href="https://pharmaverse.org/e2eclinical/adam/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                            <div class="text-xs font-bold text-emerald-700 mb-1">🌐 Pharmaverse ADaM Guide</div>
+                            <div class="text-xs text-slate-500">pharmaverse.org/e2eclinical/adam</div>
+                        </a>
+                        <a href="https://insightsengineering.github.io/tlg-catalog/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                            <div class="text-xs font-bold text-emerald-700 mb-1">📊 TLG Catalog (220+ templates)</div>
+                            <div class="text-xs text-slate-500">insightsengineering.github.io/tlg-catalog</div>
+                        </a>
+                        <a href="https://insightsengineering.github.io/rtables/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                            <div class="text-xs font-bold text-emerald-700 mb-1">📦 rtables Documentation</div>
+                            <div class="text-xs text-slate-500">insightsengineering.github.io/rtables</div>
+                        </a>
+                        <a href="https://rconsortium.github.io/rtrs-wg/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                            <div class="text-xs font-bold text-emerald-700 mb-1">📖 Tables in Clinical Trials with R</div>
+                            <div class="text-xs text-slate-500">R Consortium Working Group</div>
+                        </a>
+                        <a href="https://www.coursera.org/learn/hands-on-clinical-reporting-using-r" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                            <div class="text-xs font-bold text-emerald-700 mb-1">🎓 Hands-On Clinical Reporting (Coursera)</div>
+                            <div class="text-xs text-slate-500">coursera.org · Paid</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-5">
+                    <h4 class="font-bold text-slate-800 text-sm mb-3">Week 3–4 Milestone</h4>
+                    <div class="space-y-2">
+                        <div class="checklist-item">
+                            <div class="check-icon bg-emerald-100"><svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                            <span class="text-xs text-slate-600">ADAE, ADLB, ADTTE datasets derived</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check-icon bg-emerald-100"><svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                            <span class="text-xs text-slate-600">5+ TFL templates in internal package</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check-icon bg-emerald-100"><svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                            <span class="text-xs text-slate-600">KM, forest, waterfall plots ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pharmaverse Ecosystem Map -->
+        <div class="glass-card rounded-2xl p-7">
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-5">Pharmaverse Ecosystem — End-to-End Clinical Reporting</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="text-center p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">SDTM Layer</div>
+                    <div class="space-y-2">
+                        <a href="https://pharmaverse.github.io/sdtm.oak/" target="_blank" class="block px-3 py-2 bg-clinical-600 text-white rounded-lg text-xs font-mono font-bold hover:bg-clinical-700 transition-colors">sdtm.oak</a>
+                        <a href="https://atorus-research.github.io/metacore/" target="_blank" class="block px-3 py-2 bg-clinical-100 text-clinical-700 rounded-lg text-xs font-mono font-bold hover:bg-clinical-200 transition-colors">metacore</a>
+                    </div>
+                </div>
+                <div class="text-center p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">ADaM Layer</div>
+                    <div class="space-y-2">
+                        <a href="https://pharmaverse.github.io/admiral/" target="_blank" class="block px-3 py-2 bg-emerald-600 text-white rounded-lg text-xs font-mono font-bold hover:bg-emerald-700 transition-colors">admiral</a>
+                        <a href="https://pharmaverse.github.io/admiralonco/" target="_blank" class="block px-3 py-2 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-mono font-bold hover:bg-emerald-200 transition-colors">admiralonco</a>
+                        <a href="https://cran.r-project.org/package=pharmaverseadam" target="_blank" class="block px-3 py-2 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-mono font-bold hover:bg-emerald-200 transition-colors">pharmaverseadam</a>
+                    </div>
+                </div>
+                <div class="text-center p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">TFL Layer</div>
+                    <div class="space-y-2">
+                        <a href="https://insightsengineering.github.io/rtables/" target="_blank" class="block px-3 py-2 bg-violet-600 text-white rounded-lg text-xs font-mono font-bold hover:bg-violet-700 transition-colors">rtables</a>
+                        <a href="https://insightsengineering.github.io/tern/" target="_blank" class="block px-3 py-2 bg-violet-100 text-violet-700 rounded-lg text-xs font-mono font-bold hover:bg-violet-200 transition-colors">tern</a>
+                        <a href="https://gsk-biostatistics.github.io/tfrmt/" target="_blank" class="block px-3 py-2 bg-violet-100 text-violet-700 rounded-lg text-xs font-mono font-bold hover:bg-violet-200 transition-colors">tfrmt</a>
+                        <a href="https://insightsengineering.github.io/rlistings/" target="_blank" class="block px-3 py-2 bg-violet-100 text-violet-700 rounded-lg text-xs font-mono font-bold hover:bg-violet-200 transition-colors">rlistings</a>
+                    </div>
+                </div>
+                <div class="text-center p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Submission</div>
+                    <div class="space-y-2">
+                        <a href="https://pharmaverse.github.io/pkglite/" target="_blank" class="block px-3 py-2 bg-amber-600 text-white rounded-lg text-xs font-mono font-bold hover:bg-amber-700 transition-colors">pkglite</a>
+                        <a href="https://rstudio.github.io/renv/" target="_blank" class="block px-3 py-2 bg-amber-100 text-amber-700 rounded-lg text-xs font-mono font-bold hover:bg-amber-200 transition-colors">renv</a>
+                        <a href="https://r4csr.org/" target="_blank" class="block px-3 py-2 bg-amber-100 text-amber-700 rounded-lg text-xs font-mono font-bold hover:bg-amber-200 transition-colors">r4csr.org</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MONTH 2 -->
+<section id="month2" class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600 flex items-center justify-center shadow-lg">
+                <span class="text-white font-display font-extrabold text-xl">2</span>
+            </div>
+            <div>
+                <div class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">Weeks 5–8</div>
+                <h2 class="font-display text-3xl font-extrabold text-slate-900">Month 2: Validation &amp; Shiny Foundations</h2>
+                <p class="text-slate-500 text-sm mt-1">GxP-compliant R package validation and building clinical Shiny applications</p>
+            </div>
+        </div>
+
+        <!-- Validation Section -->
+        <div class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="skill-badge bg-emerald-100 text-emerald-700">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    Skill 2: Package Validation
+                </span>
+                <span class="text-slate-400 text-sm">Weeks 5–6</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass-card rounded-2xl p-7">
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-5">GxP Validation Framework for R Packages</h3>
+
+                    <div class="space-y-4">
+                        <div class="highlight-box bg-emerald-50 border-emerald-500">
+                            <h4 class="font-bold text-emerald-800 text-sm mb-2">Risk-Based Approach (R Validation Hub)</h4>
+                            <p class="text-slate-600 text-sm">The pharmaceutical industry uses a <strong>risk-based approach</strong> to R package validation. Packages are categorized by risk tier (low/medium/high) based on their use in regulated workflows. Use <code class="bg-white px-1 rounded text-emerald-700 font-mono text-xs">riskmetric</code> to quantify package quality metrics and generate risk scores automatically.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 bg-green-50 rounded-xl border border-green-200 text-center">
+                                <div class="text-2xl font-bold text-green-700 mb-1">Low</div>
+                                <div class="text-xs font-semibold text-green-600 mb-2">Risk Tier</div>
+                                <div class="text-xs text-slate-500">Base R, stats, utils — well-tested, CRAN-validated</div>
+                            </div>
+                            <div class="p-4 bg-yellow-50 rounded-xl border border-yellow-200 text-center">
+                                <div class="text-2xl font-bold text-yellow-700 mb-1">Medium</div>
+                                <div class="text-xs font-semibold text-yellow-600 mb-2">Risk Tier</div>
+                                <div class="text-xs text-slate-500">tidyverse, admiral — widely used, documented</div>
+                            </div>
+                            <div class="p-4 bg-red-50 rounded-xl border border-red-200 text-center">
+                                <div class="text-2xl font-bold text-red-700 mb-1">High</div>
+                                <div class="text-xs font-semibold text-red-600 mb-2">Risk Tier</div>
+                                <div class="text-xs text-slate-500">Internal packages — require full IQ/OQ/PQ</div>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-400">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2">Validation Documentation with {valtools}</h4>
+                            <p class="text-slate-600 text-sm">Use the PHUSE <strong>valtools</strong> package to automate validation documentation. Generate Installation Qualification (IQ), Operational Qualification (OQ), and Performance Qualification (PQ) reports. Integrate with <code class="bg-white px-1 rounded text-slate-700 font-mono text-xs">thevalidatoR</code> for automated validation report generation.</p>
+                        </div>
+
+                        <div class="code-block">
+<span class="code-comment"># Assess package risk with riskmetric</span>
+<span class="code-keyword">library</span>(riskmetric)
+
+pkg_ref &lt;- <span class="code-func">pkg_ref</span>(<span class="code-string">"admiral"</span>)
+assessment &lt;- pkg_ref |&gt;
+  <span class="code-func">pkg_assess</span>() |&gt;
+  <span class="code-func">pkg_score</span>()
+
+<span class="code-comment"># Generate validation report with valtools</span>
+<span class="code-keyword">library</span>(valtools)
+<span class="code-func">vt_use_validation</span>()       <span class="code-comment"># Initialize validation framework</span>
+<span class="code-func">vt_use_req</span>(<span class="code-string">"req001"</span>)    <span class="code-comment"># Add requirement</span>
+<span class="code-func">vt_use_test_case</span>(<span class="code-string">"tc001"</span>) <span class="code-comment"># Add test case</span>
+<span class="code-func">vt_validate_render</span>()      <span class="code-comment"># Render full validation report</span>
+                        </div>
+
+                        <div class="highlight-box bg-blue-50 border-blue-400">
+                            <h4 class="font-bold text-blue-800 text-sm mb-2">Reproducible Environments with {renv}</h4>
+                            <p class="text-slate-600 text-sm">Lock R package versions for reproducibility using <strong>renv</strong>. Understand CRAN snapshots, Posit Package Manager (PPM), and how to create validated R environments that satisfy FDA/EMA requirements for submission reproducibility.</p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">riskmetric</span>
+                            <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">valtools</span>
+                            <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">thevalidatoR</span>
+                            <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">renv</span>
+                            <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">testthat</span>
+                            <span class="pkg-tag bg-emerald-50 text-emerald-700 border-emerald-200">covr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Resources -->
+                <div class="space-y-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-4">Validation Resources</h4>
+                        <div class="space-y-3">
+                            <a href="https://pharmar.org/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">🛡️ R Validation Hub</div>
+                                <div class="text-xs text-slate-500">pharmar.org — Industry standard guidance</div>
+                            </a>
+                            <a href="https://phuse-org.github.io/valtools/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">📦 valtools (PHUSE)</div>
+                                <div class="text-xs text-slate-500">phuse-org.github.io/valtools</div>
+                            </a>
+                            <a href="https://pharmar.github.io/riskmetric/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">📊 riskmetric Documentation</div>
+                                <div class="text-xs text-slate-500">pharmar.github.io/riskmetric</div>
+                            </a>
+                            <a href="https://www.r-project.org/doc/R-FDA.pdf" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">📄 R-FDA Guidance Document</div>
+                                <div class="text-xs text-slate-500">r-project.org — Regulatory compliance</div>
+                            </a>
+                            <a href="https://www.appsilon.com/post/clinical-trial-r-package-quality-and-validation" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">📝 Appsilon: R Package Validation Guide</div>
+                                <div class="text-xs text-slate-500">appsilon.com — Practical guide</div>
+                            </a>
+                            <a href="https://www.r-bloggers.com/2024/10/a-guide-to-r-package-validation-in-pharma/" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">📝 R-Bloggers: Pharma Validation Guide</div>
+                                <div class="text-xs text-slate-500">r-bloggers.com — Oct 2024</div>
+                            </a>
+                            <a href="https://posit.co/resources/videos/r-package-validation-framework" target="_blank" class="block p-3 bg-emerald-50 rounded-xl hover:bg-emerald-100 transition-colors">
+                                <div class="text-xs font-bold text-emerald-700 mb-1">🎬 Posit: Validation Framework Video</div>
+                                <div class="text-xs text-slate-500">posit.co — Video presentation</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-3">Week 5–6 Milestone</h4>
+                        <div class="space-y-2">
+                            <div class="checklist-item">
+                                <div class="check-icon bg-emerald-100"><svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Risk assessment report generated</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-emerald-100"><svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Validation report (IQ/OQ/PQ) completed</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-emerald-100"><svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">renv lockfile committed to version control</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shiny Section -->
+        <div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="skill-badge bg-violet-100 text-violet-700">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Skill 3: R-Shiny Applications
+                </span>
+                <span class="text-slate-400 text-sm">Weeks 7–8 (foundations)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass-card rounded-2xl p-7">
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-5">Shiny Fundamentals for Clinical Applications</h3>
+
+                    <div class="space-y-4">
+                        <div class="highlight-box bg-violet-50 border-violet-500">
+                            <h4 class="font-bold text-violet-800 text-sm mb-2">Clinical UI Patterns with {bslib} &amp; {golem}</h4>
+                            <p class="text-slate-600 text-sm">Move beyond basic Shiny to production-grade applications. Use <strong>bslib</strong> for modern Bootstrap 5 themes, <strong>golem</strong> framework for modular app architecture, and <strong>shinytest2</strong> for automated testing. Design apps that meet Health Authority review requirements.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-violet-50 rounded-xl border border-violet-200">
+                                <h5 class="font-bold text-violet-800 text-xs mb-2 uppercase tracking-wider">Patient Profile Explorer</h5>
+                                <ul class="text-xs text-slate-600 space-y-1">
+                                    <li>• Interactive subject timelines</li>
+                                    <li>• Lab value trend charts (plotly)</li>
+                                    <li>• AE narrative display</li>
+                                    <li>• Concomitant medication viewer</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-violet-50 rounded-xl border border-violet-200">
+                                <h5 class="font-bold text-violet-800 text-xs mb-2 uppercase tracking-wider">Safety Dashboard</h5>
+                                <ul class="text-xs text-slate-600 space-y-1">
+                                    <li>• Lab shift tables (rtables)</li>
+                                    <li>• AE explorer with filtering</li>
+                                    <li>• DILI signal detection</li>
+                                    <li>• Downloadable RTF/PDF reports</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="code-block">
+<span class="code-comment"># Modular Shiny app with golem + bslib</span>
+<span class="code-keyword">library</span>(shiny); <span class="code-keyword">library</span>(bslib); <span class="code-keyword">library</span>(golem)
+
+ui &lt;- <span class="code-func">page_sidebar</span>(
+  title = <span class="code-string">"Clinical Safety Dashboard"</span>,
+  theme = <span class="code-func">bs_theme</span>(bootswatch = <span class="code-string">"flatly"</span>, version = 5),
+  sidebar = <span class="code-func">sidebar</span>(
+    <span class="code-func">selectInput</span>(<span class="code-string">"study"</span>, <span class="code-string">"Study:"</span>, choices = studies),
+    <span class="code-func">dateRangeInput</span>(<span class="code-string">"dates"</span>, <span class="code-string">"Date Range:"</span>)
+  ),
+  <span class="code-func">nav_panel</span>(<span class="code-string">"AE Overview"</span>, <span class="code-func">mod_ae_ui</span>(<span class="code-string">"ae"</span>)),
+  <span class="code-func">nav_panel</span>(<span class="code-string">"Lab Shifts"</span>,  <span class="code-func">mod_lab_ui</span>(<span class="code-string">"lab"</span>))
+)
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">shiny</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">bslib</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">golem</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">plotly</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">DT</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">shinytest2</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">reactlog</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shiny Resources -->
+                <div class="space-y-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-4">Shiny Resources</h4>
+                        <div class="space-y-3">
+                            <a href="https://mastering-shiny.org/" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📖 Mastering Shiny — FREE</div>
+                                <div class="text-xs text-slate-500">mastering-shiny.org · Wickham</div>
+                            </a>
+                            <a href="https://engineering-shiny.org/" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📖 Engineering Production-Grade Shiny — FREE</div>
+                                <div class="text-xs text-slate-500">engineering-shiny.org · Fay et al.</div>
+                            </a>
+                            <a href="https://thinkr-open.github.io/golem/" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📦 golem Framework</div>
+                                <div class="text-xs text-slate-500">thinkr-open.github.io/golem</div>
+                            </a>
+                            <a href="https://rstudio.github.io/bslib/" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📦 bslib Documentation</div>
+                                <div class="text-xs text-slate-500">rstudio.github.io/bslib</div>
+                            </a>
+                            <a href="https://posit.co/blog/publishing-a-shiny-app-in-r-with-clinical-trial-data-to-posit-connect" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📝 Posit: Clinical Shiny App Tutorial</div>
+                                <div class="text-xs text-slate-500">posit.co blog</div>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=p0aeg0iXuQs" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">🎬 BBS: Shiny Dashboards for Clinical Data</div>
+                                <div class="text-xs text-slate-500">YouTube · BBS Session</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-3">Week 7–8 Milestone</h4>
+                        <div class="space-y-2">
+                            <div class="checklist-item">
+                                <div class="check-icon bg-violet-100"><svg class="w-3 h-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Patient profile Shiny app deployed</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-violet-100"><svg class="w-3 h-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Modular architecture with golem</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-violet-100"><svg class="w-3 h-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Shinytest2 automated tests passing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MONTH 3 -->
+<section id="month3" class="py-16 px-6" style="background: linear-gradient(180deg, #f5f3ff 0%, #fdf4ff 100%);">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center gap-4 mb-10">
+            <div class="w-14 h-14 rounded-2xl bg-violet-600 flex items-center justify-center shadow-lg">
+                <span class="text-white font-display font-extrabold text-xl">3</span>
+            </div>
+            <div>
+                <div class="text-xs font-bold text-violet-600 uppercase tracking-widest mb-1">Weeks 9–12</div>
+                <h2 class="font-display text-3xl font-extrabold text-slate-900">Month 3: Advanced Shiny &amp; Leadership</h2>
+                <p class="text-slate-500 text-sm mt-1">Complex clinical Shiny apps, Health Authority submissions, and team leadership</p>
+            </div>
+        </div>
+
+        <!-- Advanced Shiny -->
+        <div class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="skill-badge bg-violet-100 text-violet-700">Skill 3 Advanced</span>
+                <span class="text-slate-400 text-sm">Weeks 9–10</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass-card rounded-2xl p-7">
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-5">Complex Shiny: {teal}, Animations &amp; HA Requirements</h3>
+
+                    <div class="space-y-4">
+                        <div class="highlight-box bg-violet-50 border-violet-500">
+                            <h4 class="font-bold text-violet-800 text-sm mb-2">{teal} Framework — Roche/Genentech Open Source</h4>
+                            <p class="text-slate-600 text-sm"><strong>teal</strong> is an open-source Shiny framework developed by Roche and Genentech for interactive clinical data exploration. It provides dynamic filtering, reproducible analysis modules, and CDISC-aware data connectors. Build on top of teal modules for AE analysis, lab monitoring, and efficacy exploration.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-violet-50 rounded-xl border border-violet-200">
+                                <h5 class="font-bold text-violet-800 text-xs mb-2 uppercase tracking-wider">Animations &amp; Interactivity</h5>
+                                <ul class="text-xs text-slate-600 space-y-1">
+                                    <li>• Animated KM curves with <code class="font-mono">gganimate</code></li>
+                                    <li>• Real-time data streaming (reactiveTimer)</li>
+                                    <li>• Smooth transitions with <code class="font-mono">shinyjs</code></li>
+                                    <li>• D3.js integration via <code class="font-mono">r2d3</code></li>
+                                    <li>• Custom CSS/JS animations</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-violet-50 rounded-xl border border-violet-200">
+                                <h5 class="font-bold text-violet-800 text-xs mb-2 uppercase tracking-wider">HA &amp; Decision-Support Apps</h5>
+                                <ul class="text-xs text-slate-600 space-y-1">
+                                    <li>• FDA/EMA submission Shiny apps (Pilot 4)</li>
+                                    <li>• Interactive ADRG documentation</li>
+                                    <li>• Benefit-risk assessment dashboards</li>
+                                    <li>• DMC/DSMB monitoring tools</li>
+                                    <li>• WebAssembly (webR) for offline use</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="code-block">
+<span class="code-comment"># teal app for clinical data exploration</span>
+<span class="code-keyword">library</span>(teal); <span class="code-keyword">library</span>(teal.modules.clinical)
+
+app &lt;- <span class="code-func">init</span>(
+  data = <span class="code-func">cdisc_data</span>(
+    <span class="code-func">cdisc_dataset</span>(<span class="code-string">"ADSL"</span>, adsl),
+    <span class="code-func">cdisc_dataset</span>(<span class="code-string">"ADAE"</span>, adae, keys = <span class="code-func">c</span>(<span class="code-string">"STUDYID"</span>, <span class="code-string">"USUBJID"</span>, <span class="code-string">"ASTDTM"</span>, <span class="code-string">"AETERM"</span>))
+  ),
+  modules = <span class="code-func">modules</span>(
+    <span class="code-func">tm_t_summary</span>(label = <span class="code-string">"Demographic Summary"</span>),
+    <span class="code-func">tm_t_events</span>(label = <span class="code-string">"Adverse Events"</span>),
+    <span class="code-func">tm_g_km</span>(label = <span class="code-string">"Kaplan-Meier Plot"</span>)
+  )
+)
+<span class="code-func">shinyApp</span>(app$ui, app$server)
+                        </div>
+
+                        <div class="highlight-box bg-rose-50 border-rose-400">
+                            <h4 class="font-bold text-rose-800 text-sm mb-2">Shiny for FDA Submissions (R Consortium Pilot 4)</h4>
+                            <p class="text-slate-600 text-sm">The R Consortium successfully submitted a Shiny application to the FDA in 2024 using WebAssembly (webR). Learn how to package Shiny apps for regulatory submissions, create ADRG (Analysis Data Reviewer's Guide) documentation, and meet FDA technical requirements for interactive applications.</p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">teal</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">teal.modules.clinical</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">gganimate</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">shinyjs</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">r2d3</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">webR</span>
+                            <span class="pkg-tag bg-violet-50 text-violet-700 border-violet-200">pkglite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Shiny Resources -->
+                <div class="space-y-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-4">Advanced Shiny Resources</h4>
+                        <div class="space-y-3">
+                            <a href="https://insightsengineering.github.io/teal/main/articles/getting-started-with-teal.html" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">🌐 teal Getting Started</div>
+                                <div class="text-xs text-slate-500">insightsengineering.github.io/teal</div>
+                            </a>
+                            <a href="https://pharmaverse.github.io/blog/posts/2024-07-22_teal_app_development_pharmaverseadam/teal-app-development.html" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📝 teal + pharmaverseadam Tutorial</div>
+                                <div class="text-xs text-slate-500">pharmaverse.github.io/blog</div>
+                            </a>
+                            <a href="https://posit.co/blog/fda-shiny-r-package-submissions" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📝 R Packages &amp; Shiny for FDA Submissions</div>
+                                <div class="text-xs text-slate-500">posit.co blog</div>
+                            </a>
+                            <a href="https://r-consortium.org/posts/using-r-to-submit-research-to-the-fda-pilot-4-successfully-submitted/" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">🏛️ FDA Pilot 4 — Shiny + WebAssembly</div>
+                                <div class="text-xs text-slate-500">r-consortium.org · 2024</div>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=wKG8VyZg6V0" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">🎬 R &amp; Shiny in Regulatory Submissions</div>
+                                <div class="text-xs text-slate-500">YouTube · FDA + Industry speakers</div>
+                            </a>
+                            <a href="https://www.appsilon.com/post/r-shiny-in-life-sciences-examples" target="_blank" class="block p-3 bg-violet-50 rounded-xl hover:bg-violet-100 transition-colors">
+                                <div class="text-xs font-bold text-violet-700 mb-1">📊 Shiny in Life Sciences Examples</div>
+                                <div class="text-xs text-slate-500">appsilon.com — 7 real examples</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-3">Week 9–10 Milestone</h4>
+                        <div class="space-y-2">
+                            <div class="checklist-item">
+                                <div class="check-icon bg-violet-100"><svg class="w-3 h-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">teal-based safety dashboard built</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-violet-100"><svg class="w-3 h-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Animated clinical visualizations added</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-violet-100"><svg class="w-3 h-3 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">App packaged for HA review</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leadership Section -->
+        <div>
+            <div class="flex items-center gap-3 mb-6">
+                <span class="skill-badge bg-amber-100 text-amber-700">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Skill 4: Lead &amp; Train
+                </span>
+                <span class="text-slate-400 text-sm">Weeks 11–12 (ongoing)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass-card rounded-2xl p-7">
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-5">Leading R Implementation &amp; Training Biostatistics Teams</h3>
+
+                    <div class="space-y-4">
+                        <div class="highlight-box bg-amber-50 border-amber-500">
+                            <h4 class="font-bold text-amber-800 text-sm mb-2">R Adoption Strategy — The GSK Model</h4>
+                            <p class="text-slate-600 text-sm">GSK successfully trained over 1,000 biostatisticians in R, transitioning from SAS to open-source. Key strategies include: <strong>pilot project selection</strong> (low-risk studies first), <strong>internal champions</strong> program, <strong>dual-language transition periods</strong>, and <strong>community of practice</strong> formation. Study GSK's journey as a blueprint for your organization.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-amber-50 rounded-xl border border-amber-200">
+                                <h5 class="font-bold text-amber-800 text-xs mb-3 uppercase tracking-wider">Training Design</h5>
+                                <ul class="text-xs text-slate-600 space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Tiered curriculum (beginner → advanced)</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Hands-on workshops with real CDISC data</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Pair programming sessions</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Code review culture establishment</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Internal R package library sharing</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-amber-50 rounded-xl border border-amber-200">
+                                <h5 class="font-bold text-amber-800 text-xs mb-3 uppercase tracking-wider">R Governance</h5>
+                                <ul class="text-xs text-slate-600 space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Validated R environment setup (Posit PPM)</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Package approval workflow</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>Git/GitHub for version control</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>CI/CD pipelines (GitHub Actions)</li>
+                                    <li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">▸</span>ADRG documentation standards</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box bg-slate-50 border-slate-400">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2">Regulatory Strategy: R-Based Submissions</h4>
+                            <p class="text-slate-600 text-sm">Prepare your team for R-based FDA/EMA submissions. Understand the Analysis Data Reviewer's Guide (ADRG), how to document R environments for reproducibility, and the R Consortium's submission pilots. Reference the <strong>r4csr.org</strong> guide for end-to-end clinical study report creation in R.</p>
+                        </div>
+
+                        <div class="code-block">
+<span class="code-comment"># GitHub Actions CI/CD for R packages</span>
+<span class="code-comment"># .github/workflows/R-CMD-check.yaml</span>
+<span class="code-comment"># on: [push, pull_request]</span>
+<span class="code-comment"># jobs:</span>
+<span class="code-comment">#   R-CMD-check:</span>
+<span class="code-comment">#     uses: r-lib/actions/examples/check-standard.yaml@v2</span>
+
+<span class="code-comment"># Set up CI/CD with usethis</span>
+<span class="code-func">usethis</span>::<span class="code-func">use_github_actions</span>()
+<span class="code-func">usethis</span>::<span class="code-func">use_coverage</span>()        <span class="code-comment"># Code coverage</span>
+<span class="code-func">usethis</span>::<span class="code-func">use_pkgdown_github_pages</span>() <span class="code-comment"># Auto-deploy docs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Resources -->
+                <div class="space-y-4">
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-4">Leadership Resources</h4>
+                        <div class="space-y-3">
+                            <a href="https://www.appsilon.com/post/gsk-r-adoption-journey" target="_blank" class="block p-3 bg-amber-50 rounded-xl hover:bg-amber-100 transition-colors">
+                                <div class="text-xs font-bold text-amber-700 mb-1">📖 GSK R Adoption Journey</div>
+                                <div class="text-xs text-slate-500">appsilon.com — 1000+ biostatisticians trained</div>
+                            </a>
+                            <a href="https://posit.co/webinar/gsk-from-pilot-projects-to-enterprise-adoption" target="_blank" class="block p-3 bg-amber-50 rounded-xl hover:bg-amber-100 transition-colors">
+                                <div class="text-xs font-bold text-amber-700 mb-1">🎬 GSK: Pilot to Enterprise Adoption</div>
+                                <div class="text-xs text-slate-500">posit.co webinar</div>
+                            </a>
+                            <a href="https://r4csr.org/" target="_blank" class="block p-3 bg-amber-50 rounded-xl hover:bg-amber-100 transition-colors">
+                                <div class="text-xs font-bold text-amber-700 mb-1">📖 R for Clinical Study Reports</div>
+                                <div class="text-xs text-slate-500">r4csr.org — End-to-end guide</div>
+                            </a>
+                            <a href="https://r-consortium.org/posts/introduction-to-r-for-clinical-data/" target="_blank" class="block p-3 bg-amber-50 rounded-xl hover:bg-amber-100 transition-colors">
+                                <div class="text-xs font-bold text-amber-700 mb-1">🌐 R Consortium: Intro to R for Clinical Data</div>
+                                <div class="text-xs text-slate-500">r-consortium.org</div>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=VDu2qdpYko8" target="_blank" class="block p-3 bg-amber-50 rounded-xl hover:bg-amber-100 transition-colors">
+                                <div class="text-xs font-bold text-amber-700 mb-1">🎬 AccelerateR: GSK R Adoption Talk</div>
+                                <div class="text-xs text-slate-500">YouTube · R/Pharma 2023</div>
+                            </a>
+                            <a href="https://www.appsilon.com/post/r-in-fda-submissions" target="_blank" class="block p-3 bg-amber-50 rounded-xl hover:bg-amber-100 transition-colors">
+                                <div class="text-xs font-bold text-amber-700 mb-1">📝 R in FDA Submissions: Lessons Learned</div>
+                                <div class="text-xs text-slate-500">appsilon.com — 5 FDA pilots</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5">
+                        <h4 class="font-bold text-slate-800 text-sm mb-3">Week 11–12 Milestone</h4>
+                        <div class="space-y-2">
+                            <div class="checklist-item">
+                                <div class="check-icon bg-amber-100"><svg class="w-3 h-3 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">Team training curriculum drafted</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-amber-100"><svg class="w-3 h-3 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">R governance policy documented</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="check-icon bg-amber-100"><svg class="w-3 h-3 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
+                                <span class="text-xs text-slate-600">CI/CD pipeline operational</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESOURCES SECTION -->
+<section id="resources" class="py-16 px-6 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-4 bg-white/10 border border-white/20 rounded-full">
+                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Curated Learning Library</span>
+            </div>
+            <h2 class="font-display text-3xl font-extrabold text-white mb-3">Complete Resource Reference</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto text-sm">All essential books, courses, documentation, and tools organized by skill area — with direct links and access type.</p>
+        </div>
+
+        <!-- Books & Courses Table -->
+        <div class="mb-10">
+            <h3 class="font-display text-xl font-bold text-white mb-5 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-clinical-600 flex items-center justify-center text-sm">📚</span>
+                Books &amp; Courses
+            </h3>
+            <div class="overflow-x-auto rounded-2xl border border-white/10">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-white/5">
+                            <th class="text-left py-3 px-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Resource</th>
+                            <th class="text-left py-3 px-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Author</th>
+                            <th class="text-left py-3 px-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Skill Area</th>
+                            <th class="text-left py-3 px-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Access</th>
+                            <th class="text-left py-3 px-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Link</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">R Packages (2nd Edition)</td>
+                            <td class="py-3 px-5 text-slate-400">Wickham &amp; Bryan</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-clinical-900 text-clinical-300">Pkg Dev</span></td>
+                            <td class="py-3 px-5"><span class="pill-free">FREE</span></td>
+                            <td class="py-3 px-5"><a href="https://r-pkgs.org/" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">r-pkgs.org</a></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">R for Data Science (2nd Edition)</td>
+                            <td class="py-3 px-5 text-slate-400">Wickham, Çetinkaya-Rundel, Grolemund</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-clinical-900 text-clinical-300">Pkg Dev</span></td>
+                            <td class="py-3 px-5"><span class="pill-free">FREE</span></td>
+                            <td class="py-3 px-5"><a href="https://r4ds.hadley.nz/" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">r4ds.hadley.nz</a></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">Mastering Shiny</td>
+                            <td class="py-3 px-5 text-slate-400">Hadley Wickham</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-violet-900 text-violet-300">Shiny</span></td>
+                            <td class="py-3 px-5"><span class="pill-free">FREE</span></td>
+                            <td class="py-3 px-5"><a href="https://mastering-shiny.org/" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">mastering-shiny.org</a></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">Engineering Production-Grade Shiny Apps</td>
+                            <td class="py-3 px-5 text-slate-400">Fay, Rochette, Guyader, Girard</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-violet-900 text-violet-300">Shiny</span></td>
+                            <td class="py-3 px-5"><span class="pill-free">FREE</span></td>
+                            <td class="py-3 px-5"><a href="https://engineering-shiny.org/" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">engineering-shiny.org</a></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">R for Clinical Study Reports &amp; Submission</td>
+                            <td class="py-3 px-5 text-slate-400">Yilong Zhang et al.</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-amber-900 text-amber-300">Leadership</span></td>
+                            <td class="py-3 px-5"><span class="pill-free">FREE</span></td>
+                            <td class="py-3 px-5"><a href="https://r4csr.org/" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">r4csr.org</a></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">Hands-On Clinical Reporting Using R</td>
+                            <td class="py-3 px-5 text-slate-400">Coursera / Pharmaverse</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-clinical-900 text-clinical-300">Pkg Dev</span></td>
+                            <td class="py-3 px-5"><span class="pill-paid">PAID</span></td>
+                            <td class="py-3 px-5"><a href="https://www.coursera.org/learn/hands-on-clinical-reporting-using-r" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">coursera.org</a></td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-3 px-5 font-medium text-white">Tables in Clinical Trials with R</td>
+                            <td class="py-3 px-5 text-slate-400">R Consortium Working Group</td>
+                            <td class="py-3 px-5"><span class="skill-badge bg-clinical-900 text-clinical-300">Pkg Dev</span></td>
+                            <td class="py-3 px-5"><span class="pill-free">FREE</span></td>
+                            <td class="py-3 px-5"><a href="https://rconsortium.github.io/rtrs-wg/" target="_blank" class="text-clinical-400 hover:text-clinical-300 text-xs font-mono">rconsortium.github.io</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Key Packages Grid -->
+        <div class="mb-10">
+            <h3 class="font-display text-xl font-bold text-white mb-5 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-emerald-700 flex items-center justify-center text-sm">📦</span>
+                Essential R Packages by Category
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                    <div class="text-xs font-bold text-clinical-400 uppercase tracking-wider mb-4">ADaM &amp; SDTM</div>
+                    <div class="space-y-2">
+                        <a href="https://pharmaverse.github.io/admiral/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">admiral</span>
+                            <span class="text-xs text-slate-500">ADaM datasets</span>
+                        </a>
+                        <a href="https://pharmaverse.github.io/admiralonco/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">admiralonco</span>
+                            <span class="text-xs text-slate-500">Oncology ADaM</span>
+                        </a>
+                        <a href="https://pharmaverse.github.io/sdtm.oak/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">sdtm.oak</span>
+                            <span class="text-xs text-slate-500">SDTM mapping</span>
+                        </a>
+                        <a href="https://atorus-research.github.io/metacore/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">metacore</span>
+                            <span class="text-xs text-slate-500">Metadata</span>
+                        </a>
+                        <a href="https://cran.r-project.org/package=pharmaverseadam" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">pharmaverseadam</span>
+                            <span class="text-xs text-slate-500">Test datasets</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                    <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-4">Tables &amp; Figures</div>
+                    <div class="space-y-2">
+                        <a href="https://insightsengineering.github.io/rtables/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">rtables</span>
+                            <span class="text-xs text-slate-500">Clinical tables</span>
+                        </a>
+                        <a href="https://insightsengineering.github.io/tern/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">tern</span>
+                            <span class="text-xs text-slate-500">TLG templates</span>
+                        </a>
+                        <a href="https://gsk-biostatistics.github.io/tfrmt/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">tfrmt</span>
+                            <span class="text-xs text-slate-500">Table formatting</span>
+                        </a>
+                        <a href="https://insightsengineering.github.io/rlistings/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">rlistings</span>
+                            <span class="text-xs text-slate-500">Data listings</span>
+                        </a>
+                        <a href="https://www.danieldsjoberg.com/gtsummary/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">gtsummary</span>
+                            <span class="text-xs text-slate-500">Summary tables</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                    <div class="text-xs font-bold text-violet-400 uppercase tracking-wider mb-4">Validation</div>
+                    <div class="space-y-2">
+                        <a href="https://phuse-org.github.io/valtools/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">valtools</span>
+                            <span class="text-xs text-slate-500">Validation docs</span>
+                        </a>
+                        <a href="https://pharmar.github.io/riskmetric/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">riskmetric</span>
+                            <span class="text-xs text-slate-500">Risk assessment</span>
+                        </a>
+                        <a href="https://rstudio.github.io/renv/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">renv</span>
+                            <span class="text-xs text-slate-500">Reproducibility</span>
+                        </a>
+                        <a href="https://testthat.r-lib.org/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">testthat</span>
+                            <span class="text-xs text-slate-500">Unit testing</span>
+                        </a>
+                        <a href="https://github.com/r-lib/covr" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">covr</span>
+                            <span class="text-xs text-slate-500">Code coverage</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                    <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-4">Shiny &amp; Apps</div>
+                    <div class="space-y-2">
+                        <a href="https://insightsengineering.github.io/teal/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">teal</span>
+                            <span class="text-xs text-slate-500">Clinical Shiny</span>
+                        </a>
+                        <a href="https://rstudio.github.io/bslib/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">bslib</span>
+                            <span class="text-xs text-slate-500">Modern UI</span>
+                        </a>
+                        <a href="https://thinkr-open.github.io/golem/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">golem</span>
+                            <span class="text-xs text-slate-500">App framework</span>
+                        </a>
+                        <a href="https://plotly.com/r/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">plotly</span>
+                            <span class="text-xs text-slate-500">Interactive plots</span>
+                        </a>
+                        <a href="https://rstudio.github.io/shinytest2/" target="_blank" class="flex items-center justify-between p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+                            <span class="font-mono text-xs text-white">shinytest2</span>
+                            <span class="text-xs text-slate-500">App testing</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Resources -->
+        <div>
+            <h3 class="font-display text-xl font-bold text-white mb-5 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-rose-700 flex items-center justify-center text-sm">🎬</span>
+                Video Tutorials &amp; Talks
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="https://www.youtube.com/watch?v=IoVbdlPMVH4" target="_blank" class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors block">
+                    <div class="text-xs font-bold text-rose-400 mb-2">R Consortium</div>
+                    <div class="text-sm font-medium text-white mb-1">Shiny App for TFLs in Clinical Studies</div>
+                    <div class="text-xs text-slate-500">YouTube · R Consortium</div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=p0aeg0iXuQs" target="_blank" class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors block">
+                    <div class="text-xs font-bold text-rose-400 mb-2">BBS Session</div>
+                    <div class="text-sm font-medium text-white mb-1">Shiny Dashboards for Clinical Trial Data</div>
+                    <div class="text-xs text-slate-500">YouTube · teal framework demo</div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=wKG8VyZg6V0" target="_blank" class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors block">
+                    <div class="text-xs font-bold text-rose-400 mb-2">R Adoption Series</div>
+                    <div class="text-sm font-medium text-white mb-1">R &amp; Shiny in Regulatory Submissions</div>
+                    <div class="text-xs text-slate-500">YouTube · FDA + Industry</div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=VDu2qdpYko8" target="_blank" class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors block">
+                    <div class="text-xs font-bold text-rose-400 mb-2">R/Pharma 2023</div>
+                    <div class="text-sm font-medium text-white mb-1">AccelerateR: GSK R Adoption Journey</div>
+                    <div class="text-xs text-slate-500">YouTube · GSK Biostatistics</div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=xDrt6txplek" target="_blank" class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors block">
+                    <div class="text-xs font-bold text-rose-400 mb-2">Posit Webinar</div>
+                    <div class="text-sm font-medium text-white mb-1">GSK: Pilot Projects to Enterprise Adoption</div>
+                    <div class="text-xs text-slate-500">YouTube · Posit</div>
+                </a>
+                <a href="https://www.youtube.com/watch?v=zBm_NZ0VtKs" target="_blank" class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors block">
+                    <div class="text-xs font-bold text-rose-400 mb-2">R/Pharma</div>
+                    <div class="text-sm font-medium text-white mb-1">Submission-Quality Tables with rtables</div>
+                    <div class="text-xs text-slate-500">YouTube · insightsengineering</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMMUNITY SECTION -->
+<section id="community" class="py-16 px-6 bg-gradient-to-b from-slate-100 to-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-extrabold text-slate-900 mb-3">Communities &amp; Conferences</h2>
+            <p class="text-slate-500 max-w-xl mx-auto text-sm">Join the global network of clinical R programmers, biostatisticians, and pharma data scientists.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <a href="https://pharmaverse.org/" target="_blank" class="resource-card glass-card rounded-2xl p-6 block">
+                <div class="w-12 h-12 rounded-xl bg-clinical-100 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-clinical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">Pharmaverse</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">The central hub for open-source R packages in clinical reporting. Browse the full ecosystem, contribute to packages, and follow the blog for tutorials.</p>
+                <div class="mt-3 text-clinical-600 text-xs font-mono">pharmaverse.org →</div>
+            </a>
+
+            <a href="https://pharmar.org/" target="_blank" class="resource-card glass-card rounded-2xl p-6 block">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">R Validation Hub</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Cross-industry initiative for enabling R in regulated clinical environments. White papers, risk frameworks, and the riskmetric/riskassessment tools.</p>
+                <div class="mt-3 text-emerald-600 text-xs font-mono">pharmar.org →</div>
+            </a>
+
+            <a href="https://rinpharma.com/" target="_blank" class="resource-card glass-card rounded-2xl p-6 block">
+                <div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">R/Pharma Conference</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Annual conference focused on R in the pharmaceutical industry. Talks, workshops, and networking with leading practitioners from Roche, GSK, Pfizer, and more.</p>
+                <div class="mt-3 text-violet-600 text-xs font-mono">rinpharma.com →</div>
+            </a>
+
+            <a href="https://phuse.global/" target="_blank" class="resource-card glass-card rounded-2xl p-6 block">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">PHUSE</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Pharmaceutical Users Software Exchange. Working groups on R validation, data visualization, and open-source tools. Source of the valtools package.</p>
+                <div class="mt-3 text-amber-600 text-xs font-mono">phuse.global →</div>
+            </a>
+
+            <a href="https://cosa.cdisc.org/" target="_blank" class="resource-card glass-card rounded-2xl p-6 block">
+                <div class="w-12 h-12 rounded-xl bg-rose-100 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">CDISC COSA</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">CDISC Open Source Alliance. Promotes open-source tools for CDISC standards implementation. Hosts carver, admiral, and other clinical R packages.</p>
+                <div class="mt-3 text-rose-600 text-xs font-mono">cosa.cdisc.org →</div>
+            </a>
+
+            <a href="https://community.rstudio.com/" target="_blank" class="resource-card glass-card rounded-2xl p-6 block">
+                <div class="w-12 h-12 rounded-xl bg-clinical-100 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-clinical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">Posit Community</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Active forum for R and Shiny questions. Search for pharma-specific topics, Shiny debugging, and package development help from the broader R community.</p>
+                <div class="mt-3 text-clinical-600 text-xs font-mono">community.rstudio.com →</div>
+            </a>
+        </div>
+
+        <!-- Final CTA / Summary Card -->
+        <div class="bg-gradient-to-r from-clinical-950 to-emerald-900 rounded-3xl p-10 text-white text-center">
+            <h3 class="font-display text-2xl font-extrabold mb-4">Your 3-Month Journey at a Glance</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8 text-left">
+                <div>
+                    <div class="text-clinical-300 font-bold text-xs uppercase tracking-widest mb-3">Month 1 · Weeks 1–4</div>
+                    <div class="space-y-2 text-sm text-clinical-100">
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-clinical-400"></span>R package architecture &amp; devtools workflow</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-clinical-400"></span>ADaM datasets with admiral (ADSL, ADAE, ADLB)</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-clinical-400"></span>TFLs with rtables, tern, ggplot2</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-clinical-400"></span>Internal TFL package published</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-emerald-300 font-bold text-xs uppercase tracking-widest mb-3">Month 2 · Weeks 5–8</div>
+                    <div class="space-y-2 text-sm text-emerald-100">
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>GxP validation with riskmetric &amp; valtools</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>renv for reproducible environments</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Shiny foundations with bslib &amp; golem</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Patient profile explorer app deployed</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-amber-300 font-bold text-xs uppercase tracking-widest mb-3">Month 3 · Weeks 9–12</div>
+                    <div class="space-y-2 text-sm text-amber-100">
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>teal framework + animated dashboards</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>HA-ready Shiny submissions (FDA Pilot 4)</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Team training curriculum designed</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>R governance &amp; CI/CD pipeline live</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-8 px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+        <p class="text-sm mb-2">Clinical R Mastery Curriculum · Built for Biostatistics R Programming Leadership</p>
+        <p class="text-xs">Resources verified May 2026 · All linked packages are open-source unless noted · Pharmaverse ecosystem packages are actively maintained</p>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="back-to-top bg-clinical-600 text-white shadow-lg hover:bg-clinical-500">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script>
+    // Smooth active nav highlighting
+    const sections = document.querySelectorAll('section[id], header');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (window.scrollY >= sectionTop - 100) {
+                current = section.getAttribute('id') || 'overview';
+            }
+        });
+        navLinks.forEach(link => {
+            link.style.background = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = 'rgba(255,255,255,0.15)';
+            }
+        });
+    });
+
+    // Animate progress bars on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(15px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+    });
+</script>
+
+</body>
+</html>
